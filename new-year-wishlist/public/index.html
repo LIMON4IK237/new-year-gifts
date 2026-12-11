@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодний список желаний</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" aria-hidden="true"></div>
+<main>
+  <h1 id="title">🎄</h1>
+  <p class="sub">Нажмите на подарок, чтобы отметить, что вы его подарите — он станет зелёным для всех ✨</p>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="sub" hidden>Пока список пуст ❄️</p>
+</main>
+<footer><button id="adminBtn" class="ghost">🔒 Админ</button></footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="panel">
+    <button class="close" id="closeModal">✕</button>
+    <div id="loginView">
+      <h2>Вход</h2>
+      <input id="pw" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button id="loginBtn">Войти</button>
+      <p class="err" id="loginErr"></p>
+    </div>
+    <div id="adminView" hidden>
+      <h2>Админ-панель</h2>
+      <h3>Настройки</h3>
+      <input id="setTitle" placeholder="Заголовок">
+      <input id="setPw" type="password" placeholder="Новый пароль (оставьте пустым, чтобы не менять)" autocomplete="new-password">
+      <button id="saveSettings">Сохранить</button>
+      <h3>Добавить подарок</h3>
+      <input id="gName" placeholder="Название *" maxlength="120">
+      <textarea id="gDesc" placeholder="Описание (необязательно)" maxlength="500"></textarea>
+      <input id="gUrl" placeholder="Ссылка https://... (необязательно)">
+      <button id="addGift">Добавить</button>
+      <h3>Подарки</h3>
+      <div id="adminList"></div>
+      <button class="ghost" id="logout">Выйти</button>
+      <p class="err" id="adminMsg"></p>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
